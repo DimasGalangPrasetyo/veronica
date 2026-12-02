@@ -1,0 +1,51 @@
+
+[project]
+name = "veronica-asset-continuity"
+version = "0.1.0"
+description = "Local-first digital asset identity, lineage, and provenance infrastructure."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "typer>=0.15,<1.0",
+]
+
+[project.scripts]
+veronica = "veronica_asset_continuity.cli.main:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.120",
+    "pyright>=1.1",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.11",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["src"]
